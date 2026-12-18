@@ -1,19 +1,16 @@
 import SwiftUI
-import Playgrounds
 
 struct ContentView: View {
     var body: some View {
-        Text("Hello, world!lnerwklfnknknnknknnknkknknnknknkknknknknknaldnfklandhhhhjknkjlnf")
-        Text("Hello, world!lnerwklfnknknnknknnknkknknnknknkknknknknknaldnfklandhhhhjknkjlnf")
-        Text("Hello, world!lnerwklfnknknnknknnknkknknnknknkknknknknknaldnfklandhhhhjknkjlnf")
-            .padding()
-    }//nnjjnjniunuinunn le test
-}
+        TabView {
+            PaceCalculatorView()
+                .tabItem { Label("Pace", systemImage: "stopwatch") }
 
-#Preview {
-    ContentView()
-}
+            DrillListView()
+                .tabItem { Label("Drills", systemImage: "figure.pool.swim") }
 
-#Playground {
-    _ = 1 + 2
+            LogView()
+                .tabItem { Label("Log", systemImage: "chart.line.uptrend.xyaxis") }
+        }
+    }
 }
