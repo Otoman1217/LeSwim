@@ -3,9 +3,11 @@ import Playgrounds
 
 struct ContentView: View {
     var body: some View {
-        Text("Hello, world!lnerwklfnknknnknknnknkknknnknknkknknknknknaldnfklandf")
+        Text("Hello, world!lnerwklfnknknnknknnknkknknnknknkknknknknknaldnfklandhhhhjknkjlnf")
+        Text("Hello, world!lnerwklfnknknnknknnknkknknnknknkknknknknknaldnfklandhhhhjknkjlnf")
+        Text("Hello, world!lnerwklfnknknnknknnknkknknnknknkknknknknknaldnfklandhhhhjknkjlnf")
             .padding()
-    }
+    }//nnjjnjniunuinunn le test
 }
 
 #Preview {
