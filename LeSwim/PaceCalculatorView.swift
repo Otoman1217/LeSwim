@@ -12,6 +12,10 @@ struct PaceMath {
 struct PaceCalculatorView: View {
     @State private var time200 = ""
     @State private var time400 = ""
+    @State private var reps = 8
+    @State private var distance = 100
+    @State private var rest = 15
+    @State private var effort: Effort = .css
 
     private var pace: Double? {
         guard let t200 = TimeFormat.seconds(from: time200),
@@ -34,7 +38,28 @@ struct PaceCalculatorView: View {
                         Text("Enter both times")
                             .foregroundStyle(.secondary)
                     }
+                    
                 }
+                    if let pace {
+                        Section("Set builder") {
+                            Picker("Distance", selection: $distance) {
+                                ForEach([25, 50, 100, 200], id: \.self) { Text("\($0)m").tag($0) }
+                            }
+                            Picker("Effort", selection: $effort) {
+                                ForEach(Effort.allCases) { Text($0.rawValue).tag($0) }
+                            }
+                            .pickerStyle(.segmented)
+                            Stepper("Reps: \(reps)", value: $reps, in: 1...30)
+                            Stepper("Rest: \(rest)s", value: $rest, in: 0...60, step: 5)
+                        }
+
+                        Section("Your set: \(reps) x \(distance)m") {
+                            let target = (pace + effort.offsetPer100) * Double(distance) / 100
+                            LabeledContent("Target per rep", value: TimeFormat.string(from: target))
+                            LabeledContent("Send-off", value: TimeFormat.string(from: target + Double(rest)))
+                            LabeledContent("Total distance", value: "\(reps * distance)m")
+                        }
+                    }
             }
             .navigationTitle("Pace")
         }
@@ -58,5 +83,22 @@ enum TimeFormat {
     static func string(from seconds: Double) -> String {
         let total = Int(seconds.rounded())
         return String(format: "%d:%02d", total / 60, total % 60)
+    }
+}
+
+enum Effort: String, CaseIterable, Identifiable {
+    case easy = "Easy"
+    case css = "CSS"
+    case fast = "Fast"
+
+    var id: String { rawValue }
+
+    // Seconds added to (or removed from) your CSS pace per 100m
+    var offsetPer100: Double {
+        switch self {
+        case .easy: return 8
+        case .css:  return 0
+        case .fast: return -4
+        }
     }
 }
