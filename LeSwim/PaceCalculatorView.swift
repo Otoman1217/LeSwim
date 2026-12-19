@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 
 struct PaceMath {
     static func cssPer100(time200: Double, time400: Double) -> Double? {
@@ -10,6 +11,8 @@ struct PaceMath {
 
 
 struct PaceCalculatorView: View {
+    @Query(sort: \SwimSession.date, order: .reverse) private var sessions: [SwimSession]
+    @State private var useLogPace = false
     @State private var time200 = ""
     @State private var time400 = ""
     @State private var reps = 8
@@ -18,6 +21,9 @@ struct PaceCalculatorView: View {
     @State private var effort: Effort = .css
 
     private var pace: Double? {
+        if useLogPace, let latest = sessions.first {
+            return latest.pacePer100
+        }
         guard let t200 = TimeFormat.seconds(from: time200),
               let t400 = TimeFormat.seconds(from: time400) else { return nil }
         return PaceMath.cssPer100(time200: t200, time400: t400)
@@ -29,6 +35,16 @@ struct PaceCalculatorView: View {
                 Section("Test results (m:ss)") {
                     TextField("200m time, e.g. 3:20", text: $time200)
                     TextField("400m time, e.g. 7:00", text: $time400)
+                }
+                if let latest = sessions.first {
+                    Section {
+                        Toggle("Use latest logged session pace", isOn: $useLogPace)
+                        if useLogPace {
+                            Text("\(TimeFormat.string(from: latest.pacePer100)) per 100m, from your \(latest.distance)m \(latest.stroke) swim on \(latest.date.formatted(date: .abbreviated, time: .omitted))")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
                 }
                 Section("Your CSS pace") {
                     if let pace {

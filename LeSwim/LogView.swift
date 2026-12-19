@@ -10,6 +10,21 @@ struct LogView: View {
     var body: some View {
         NavigationStack {
             List {
+                if !sessions.isEmpty {
+                    let stats = SessionStats(sessions: sessions)
+                    Section("Stats") {
+                        LabeledContent("Sessions logged", value: "\(sessions.count)")
+                        LabeledContent("This month", value: "\(stats.distanceThisMonth)m")
+                        LabeledContent("All time", value: "\(stats.totalDistance)m")
+                        if let longest = stats.longestSession {
+                            LabeledContent("Longest session", value: "\(longest.distance)m")
+                        }
+                        if let best = stats.bestPaceSession {
+                            LabeledContent("Best pace (200m+)",
+                                           value: "\(TimeFormat.string(from: best.pacePer100)) /100m")
+                        }
+                    }
+                }
                 if sessions.count >= 2 {
                     Section("Pace per 100m") {
                         Chart(sessions.sorted { $0.date < $1.date }) { session in
