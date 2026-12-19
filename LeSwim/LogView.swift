@@ -1,7 +1,56 @@
 import SwiftUI
+import SwiftData
+import Charts
 
 struct LogView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Query(sort: \SwimSession.date, order: .reverse) private var sessions: [SwimSession]
+    @State private var showingAdd = false
+
     var body: some View {
-        Text("Log coming soon")
+        NavigationStack {
+            List {
+                if sessions.count >= 2 {
+                    Section("Pace per 100m") {
+                        Chart(sessions.sorted { $0.date < $1.date }) { session in
+                            LineMark(x: .value("Date", session.date),
+                                     y: .value("Seconds", session.pacePer100))
+                            PointMark(x: .value("Date", session.date),
+                                      y: .value("Seconds", session.pacePer100))
+                        }
+                        .chartYScale(domain: .automatic(includesZero: false))
+                        .frame(height: 180)
+                    }
+                }
+
+                Section("Sessions") {
+                    if sessions.isEmpty {
+                        Text("No sessions yet. Tap + to log one.")
+                            .foregroundStyle(.secondary)
+                    }
+                    ForEach(sessions) { session in
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("\(session.distance)m \(session.stroke)")
+                                .font(.headline)
+                            Text("\(session.date.formatted(date: .abbreviated, time: .omitted)) · \(TimeFormat.string(from: session.pacePer100))/100m · effort \(session.effort)/5")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .onDelete { offsets in
+                        for index in offsets {
+                            modelContext.delete(sessions[index])
+                        }
+                    }
+                }
+            }
+            .navigationTitle("Log")
+            .toolbar {
+                Button("Add", systemImage: "plus") { showingAdd = true }
+            }
+            .sheet(isPresented: $showingAdd) {
+                AddSessionView()
+            }
+        }
     }
 }
