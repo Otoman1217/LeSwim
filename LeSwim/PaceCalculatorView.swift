@@ -93,7 +93,6 @@ enum Effort: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    // Seconds added to (or removed from) your CSS pace per 100m
     var offsetPer100: Double {
         switch self {
         case .easy: return 8
