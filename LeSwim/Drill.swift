@@ -239,6 +239,261 @@ extension Drill {
                 "Keep your hips and legs from drifting apart.",
                 "Switch sides every length."
             ]
+        ),
+        Drill(
+            name: "Sculling",
+            stroke: "Freestyle",
+            focus: "Feel for the water",
+            summary: "Small hand movements at the front of the stroke train your hands and forearms to hold water, which is the base of an effective catch.",
+            steps: [
+                "Float or kick with your arms extended in front.",
+                "Move your hands in small in-and-out sweeps, palms angled slightly outward then inward.",
+                "Feel pressure on your palms and forearms.",
+                "Keep your elbows high and your shoulders relaxed."
+            ]
+        ),
+        Drill(
+            name: "Bilateral breathing",
+            stroke: "Freestyle",
+            focus: "Balanced stroke and breathing",
+            summary: "Breathing every third stroke evens out your rotation so you're not favoring one side.",
+            steps: [
+                "Swim easy freestyle.",
+                "Breathe to the right on one stroke cycle, then the left on the next, alternating every three strokes.",
+                "Keep one goggle in the water as you turn your head.",
+                "Exhale steadily while your face is underwater."
+            ]
+        ),
+        Drill(
+            name: "Closed-fist swimming",
+            stroke: "Freestyle",
+            focus: "Using your forearm in the catch",
+            summary: "Swimming with fists makes you pull with your forearm, which teaches a higher elbow and a better catch.",
+            steps: [
+                "Make loose fists with both hands.",
+                "Swim easy freestyle for 25 meters.",
+                "Focus on keeping your elbows high and pressing water back with your forearms.",
+                "Open your hands and swim 25 meters normally, noticing the difference."
+            ]
+        ),
+        
+        Drill(
+            name: "Backstroke with a cup of water",
+            stroke: "Backstroke",
+            focus: "Quiet head and level body",
+            summary: "Imagining a cup balanced on your forehead reminds you to keep your head still and your body level.",
+            steps: [
+                "Swim easy backstroke.",
+                "Keep your head steady and your chin slightly tucked.",
+                "Let your shoulders and hips rotate while your head stays still.",
+                "Aim for a quiet, even kick."
+            ]
+        ),
+        Drill(
+            name: "Backstroke hand lead",
+            stroke: "Backstroke",
+            focus: "Hand entry and reach",
+            summary: "Pausing one hand overhead before the next stroke starts helps you enter pinky-first and reach straight.",
+            steps: [
+                "Kick on your back with one arm extended overhead.",
+                "Enter the hand pinky-first, in line with your shoulder.",
+                "Pause briefly before starting the pull.",
+                "Alternate arms each stroke."
+            ]
+        ),
+        Drill(
+            name: "Breaststroke with a dolphin kick",
+            stroke: "Breaststroke",
+            focus: "Body undulation",
+            summary: "Replacing the whip kick with a small dolphin kick helps you feel how your body rises and falls with the pull.",
+            steps: [
+                "Swim breaststroke arms.",
+                "Add a small dolphin kick instead of a whip kick.",
+                "Feel your chest rise as you breathe and your hips drive forward.",
+                "Return to a normal kick after the drill and compare how your body moves."
+            ]
+        ),
+        Drill(
+            name: "Glide timing",
+            stroke: "Breaststroke",
+            focus: "Streamline and distance per stroke",
+            summary: "Counting your strokes per length shows how well you're using your glide.",
+            steps: [
+                "Count strokes over a 25-meter length.",
+                "Try to reduce your count by one without slowing down.",
+                "Extend your glide and streamline after each kick.",
+                "Repeat and see how low you can get without feeling rushed."
+            ]
+        ),
+
+        Drill(
+            name: "Three-three-three",
+            stroke: "Butterfly",
+            focus: "Switching between arms",
+            summary: "Alternating three strokes of each arm and then full butterfly builds timing and endurance.",
+            steps: [
+                "Swim three strokes with your right arm, keeping your left extended.",
+                "Swim three strokes with your left arm, keeping your right extended.",
+                "Swim three strokes of full butterfly.",
+                "Repeat, resting if your form breaks down."
+            ]
+        ),
+        Drill(
+            name: "Butterfly with fins",
+            stroke: "Butterfly",
+            focus: "Rhythm and breathing",
+            summary: "Short fins give extra propulsion so you can work on timing your arms, kick, and breath.",
+            steps: [
+                "Put on short training fins.",
+                "Swim full butterfly with a breath every second stroke.",
+                "Keep your head low and your chin near the water as you breathe.",
+                "Stop if your shoulders get sore. Butterfly is hard on them."
+            ]
+        ),
+        Drill(
+            name: "Zipper drill",
+            stroke: "Freestyle",
+            focus: "High elbow recovery",
+            summary: "Tracing your thumb up your side during recovery builds a relaxed, high-elbow arm path.",
+            steps: [
+                "Swim easy freestyle.",
+                "As your hand leaves the water, drag your thumb up along your side toward your armpit.",
+                "Lead the recovery with your elbow, then reach forward and enter the water.",
+                "Keep your shoulders loose and your kick steady."
+            ]
+        ),
+        Drill(
+            name: "Head-up freestyle",
+            stroke: "Freestyle",
+            focus: "Strong catch and high stroke rate",
+            summary: "Swimming with your head above water forces a quicker, stronger pull and teaches you to keep your hips up.",
+            steps: [
+                "Swim freestyle with your head up and eyes forward.",
+                "Keep a quick, short stroke and a steady kick.",
+                "Hold your chin just above the surface.",
+                "Do 12 to 25 meters at a time, since it gets tiring."
+            ]
+        ),
+        Drill(
+            name: "Pull buoy freestyle",
+            stroke: "Freestyle",
+            focus: "Upper-body technique without the kick",
+            summary: "A pull buoy holds your hips up, so you can focus on the catch, pull, and rotation.",
+            steps: [
+                "Hold a pull buoy between your thighs.",
+                "Swim freestyle using only your arms.",
+                "Rotate from your hips and keep your head still.",
+                "Breathe every three strokes to even out your stroke."
+            ]
+        ),
+        Drill(
+            name: "Flags-to-wall counting",
+            stroke: "Backstroke",
+            focus: "Turn and finish awareness",
+            summary: "Counting your strokes from the backstroke flags to the wall helps you know where you are without looking.",
+            steps: [
+                "Swim backstroke toward the wall and note when you pass under the flags.",
+                "Count your strokes from the flags to the wall.",
+                "Repeat until the count is consistent.",
+                "Use that count to know when to turn or touch."
+            ]
+        ),
+        Drill(
+            name: "Pull buoy backstroke",
+            stroke: "Backstroke",
+            focus: "Pull and rotation",
+            summary: "A pull buoy lifts your hips so you can focus on a smooth arm stroke and shoulder rotation.",
+            steps: [
+                "Place a pull buoy between your thighs and lie on your back.",
+                "Swim backstroke with arms only.",
+                "Rotate your shoulders with each stroke while your head stays still.",
+                "Finish each pull with your hand near your thigh."
+            ]
+        ),
+        Drill(
+            name: "Arm windmill",
+            stroke: "Backstroke",
+            focus: "Straight recovery and shoulder mobility",
+            summary: "Swinging your arms in a straight line over the water builds a clean recovery.",
+            steps: [
+                "Kick on your back at an easy pace.",
+                "Swing one arm straight up and over, keeping it close to your ear.",
+                "Enter the water pinky-first.",
+                "Alternate arms, keeping your kick steady."
+            ]
+        ),
+        Drill(
+            name: "Kickboard breaststroke kick",
+            stroke: "Breaststroke",
+            focus: "Kick technique and strength",
+            summary: "Holding a kickboard lets you focus on the kick without worrying about the pull or breathing.",
+            steps: [
+                "Hold a kickboard with your arms extended.",
+                "Bring your heels toward your hips, then turn your feet outward.",
+                "Snap your legs around and together in a circular motion.",
+                "Pause in a streamline before the next kick."
+            ]
+        ),
+        Drill(
+            name: "Pull buoy breaststroke",
+            stroke: "Breaststroke",
+            focus: "Arm pull and timing",
+            summary: "A pull buoy keeps your legs still so you can work on a compact, quick pull.",
+            steps: [
+                "Hold a pull buoy between your thighs.",
+                "Sweep your arms out, in, and forward without crossing in front of your shoulders.",
+                "Lift your head to breathe at the end of the pull.",
+                "Shoot your arms forward and glide briefly."
+            ]
+        ),
+        Drill(
+            name: "Underwater pullout",
+            stroke: "Breaststroke",
+            focus: "Start and turn technique",
+            summary: "Practicing the underwater pull and kick after a push-off helps you carry more speed off each wall.",
+            steps: [
+                "Push off the wall in a tight streamline.",
+                "Glide until you start to slow down.",
+                "Pull your arms all the way back to your thighs, then recover them to the front.",
+                "Do one kick as your hands pass your chest, then surface into your first stroke."
+            ]
+        ),
+        Drill(
+            name: "Underwater dolphin kick",
+            stroke: "Butterfly",
+            focus: "Streamline and kick strength",
+            summary: "Kicking underwater in a tight streamline builds a powerful dolphin kick and a better push-off.",
+            steps: [
+                "Push off the wall in a streamline with your head between your arms.",
+                "Kick with a wave starting from your chest through your hips and legs.",
+                "Keep your core tight and your ankles loose.",
+                "Surface before you run low on breath and start swimming."
+            ]
+        ),
+        Drill(
+            name: "Kick-kick-pull",
+            stroke: "Butterfly",
+            focus: "Timing of the two kicks",
+            summary: "Saying the rhythm out loud reinforces one kick as your hands enter and another as they push back.",
+            steps: [
+                "Swim butterfly at an easy pace.",
+                "Think of the first kick as your hands enter the water.",
+                "Think of the second kick as your hands push past your hips.",
+                "Repeat the rhythm, resting if it falls apart."
+            ]
+        ),
+        Drill(
+            name: "Kickboard butterfly kick",
+            stroke: "Butterfly",
+            focus: "Kick rhythm without pulling",
+            summary: "A kickboard lets you practice the body wave and kick without worrying about your arms.",
+            steps: [
+                "Hold a kickboard with your arms extended.",
+                "Do a dolphin kick, pressing your chest down and letting your hips rise.",
+                "Keep your head low and relaxed.",
+                "Stop and rest if your lower back feels strained."
+            ]
         )
+        
     ]
 }
