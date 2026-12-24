@@ -11,6 +11,9 @@ struct ContentView: View {
 
             LogView()
                 .tabItem { Label("Log", systemImage: "chart.line.uptrend.xyaxis") }
+            
+            PoolsView()
+                .tabItem { Label("Pools", systemImage: "mappin.and.ellipse") }
         }
     }
 }
