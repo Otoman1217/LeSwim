@@ -6,6 +6,7 @@ struct LogView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(sort: \SwimSession.date, order: .reverse) private var sessions: [SwimSession]
     @State private var showingAdd = false
+    @State private var sessionToEdit: SwimSession?
 
     var body: some View {
         NavigationStack {
@@ -25,6 +26,7 @@ struct LogView: View {
                         }
                     }
                 }
+
                 if sessions.count >= 2 {
                     Section("Pace per 100m") {
                         Chart(sessions.sorted { $0.date < $1.date }) { session in
@@ -44,13 +46,20 @@ struct LogView: View {
                             .foregroundStyle(.secondary)
                     }
                     ForEach(sessions) { session in
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("\(session.distance)m \(session.stroke)")
-                                .font(.headline)
-                            Text("\(session.date.formatted(date: .abbreviated, time: .omitted)) · \(TimeFormat.string(from: session.pacePer100))/100m · effort \(session.effort)/5")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                        Button {
+                            sessionToEdit = session
+                        } label: {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("\(session.distance)m \(session.stroke)")
+                                    .font(.headline)
+                                Text("\(session.date.formatted(date: .abbreviated, time: .omitted)) · \(TimeFormat.string(from: session.pacePer100))/100m · effort \(session.effort)/5")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(.plain)
                     }
                     .onDelete { offsets in
                         for index in offsets {
@@ -65,6 +74,9 @@ struct LogView: View {
             }
             .sheet(isPresented: $showingAdd) {
                 AddSessionView()
+            }
+            .sheet(item: $sessionToEdit) { session in
+                AddSessionView(session: session)
             }
         }
     }
